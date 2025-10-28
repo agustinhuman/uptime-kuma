@@ -1,0 +1,22 @@
+// Supports: Node.js >= 18, Deno, Bun
+// Example using POST with JSON body
+const pushURL = "https://example.com/api/push/key";
+const interval = 60;
+
+const push = async () => {
+    await fetch(pushURL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            status: "up",
+            msg: "OK",
+            ping: ""
+        })
+    });
+    console.log("Pushed!");
+};
+
+push();
+setInterval(push, interval * 1000);
