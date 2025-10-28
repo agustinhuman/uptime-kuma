@@ -47,9 +47,13 @@ router.get("/api/entry-page", async (request, response) => {
 router.all("/api/push/:pushToken", async (request, response) => {
     try {
         let pushToken = request.params.pushToken;
-        let msg = request.query.msg || "OK";
-        let ping = parseFloat(request.query.ping) || null;
-        let statusString = request.query.status || "up";
+        // Support both query parameters (GET) and body parameters (POST)
+        // Body parameters take precedence if both are provided
+        const params = { ...request.query,
+            ...request.body };
+        let msg = params.msg || "OK";
+        let ping = parseFloat(params.ping) || null;
+        let statusString = params.status || "up";
         const statusFromParam = (statusString === "up") ? UP : DOWN;
 
         let monitor = await R.findOne("monitor", " push_token = ? AND active = 1 ", [
