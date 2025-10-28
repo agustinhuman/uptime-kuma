@@ -11,8 +11,8 @@ const push = async () => {
         },
         body: JSON.stringify({
             status: "up",
-            msg: "OK",
-            ping: ""
+            msg: "OK"
+            // ping: 123 // Optional: Response time in milliseconds
         })
     });
     console.log("Pushed!");
